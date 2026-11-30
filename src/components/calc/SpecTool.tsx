@@ -59,10 +59,11 @@ export default function SpecTool({ kind, lang, arg, methodHref, idPrefix = 't' }
         </form>
         <ResultCard label={out.label} value={out.value} sub={out.sub}>
           <Rows rows={out.rows} />
-          {out.note && <p className="mt-2 text-xs text-navy-600">{out.note}</p>}
-          <ShareRow methodHref={methodHref} labels={ui} />
         </ResultCard>
       </div>
+      {/* Note et liens sous les deux colonnes : dans la colonne résultat, ils laissaient ~280 px de vide sous le formulaire. */}
+      {out.note && <p className="mt-3 text-xs text-navy-600">{out.note}</p>}
+      <div className="mt-1"><ShareRow methodHref={methodHref} labels={ui} /></div>
       {[out.table, ...(out.tables ?? [])].filter((x) => !!x).map((tb, ti) => (
         <div key={ti} className="mt-4 overflow-x-auto">
           <table className="w-full text-sm">

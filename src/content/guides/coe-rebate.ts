@@ -9,7 +9,7 @@ const en = (x: number) => money(x, 'en');
 const xm = unusedCoeMonths(X.dereg, X.expiry), xr = coeRebate(X.paid, xm);
 const A = premium(LATEST, 'A');
 const LEFT = [96, 72, 60, 48, 36, 24, 12];
-const rows = LEFT.map((m) => [`${m} months (${num(m / 12, 'en', 0)} years)`, en(coeRebate(A, m)), en(Math.min(coeRebate(A, m), Math.floor(A * R.exportCapWithin2Years)))]);
+const rows = LEFT.map((m) => [`${m} months (${num(m / 12, 'en', 0)} ${m === 12 ? 'year' : 'years'})`, en(coeRebate(A, m)), en(Math.min(coeRebate(A, m), Math.floor(A * R.exportCapWithin2Years)))]);
 const eA = premium(LATEST, 'E');
 
 export default defineGuide({
