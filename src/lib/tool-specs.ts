@@ -15,7 +15,7 @@ import {
 } from './engine/car-cost';
 import {
   LATEST, PREVIOUS, EXERCISES, exKey, exByKey, exName, catName, catShort, premium, bidRatio, shareAtOrBelow, stats,
-  PQP_NEXT, PQP_OFFICIAL, PQP_OFFICIAL_LAST, money, num, pct, signed, monthYear, CATS, type Cat,
+  PQP_NEXT, PQP_PREV, PQP_PREV_MONTH, PQP_NEXT_IS_COMPUTED, money, num, pct, signed, monthYear, CATS, type Cat,
 } from './data';
 
 export type Args = Record<string, number | string>;
@@ -230,12 +230,12 @@ function renew(l: Lang, arg?: Args): ToolSpec {
         sub: T(l, `${m(eff / y, l)} a year once the PARF you give up is counted`, `计入放弃的 PARF 后，每年 ${m(eff / y, l)}`),
         rows: [
           [T(l, `PQP ${catShort(c, l)}, ${monthYear(PQP_NEXT.appliesTo, l)}`, `${catShort(c, l)} PQP，${monthYear(PQP_NEXT.appliesTo, l)}`), m(pqp, l)],
-          [T(l, `PQP ${catShort(c, l)}, ${monthYear(PQP_OFFICIAL_LAST, l)} (published)`, `${catShort(c, l)} PQP，${monthYear(PQP_OFFICIAL_LAST, l)}（已公布）`), m(PQP_OFFICIAL[c], l)],
+          [T(l, `PQP ${catShort(c, l)}, ${monthYear(PQP_PREV_MONTH, l)} (published)`, `${catShort(c, l)} PQP，${monthYear(PQP_PREV_MONTH, l)}（已公布）`), m(PQP_PREV[c], l)],
           [T(l, 'PARF given up by keeping the car past 10 years', '车龄超过10年而放弃的 PARF'), m(parfLost, l)],
           [T(l, 'Real cost of renewing', '续期的实际成本'), m(eff, l)],
           [T(l, 'Late fee if renewed within a month after expiry', '到期后一个月内续期的逾期费'), m(coeRenewalLateFee(n(v, 'cc'), c === 'D'), l)],
         ],
-        note: T(l, `The ${monthYear(PQP_NEXT.appliesTo, l)} PQP is our calculation with LTA’s rule (average of the premiums of ${PQP_NEXT.basedOn.map((x) => monthYear(x, l)).join(', ')}). A 5-year renewal of a Cat A, B or D vehicle is allowed once only.`, `${monthYear(PQP_NEXT.appliesTo, l)}的 PQP 由本站按陆路交通管理局规则计算（${PQP_NEXT.basedOn.map((x) => monthYear(x, l)).join('、')}的价格平均）。A、B、D类车辆只能续期5年一次。`),
+        note: T(l, `The ${monthYear(PQP_NEXT.appliesTo, l)} PQP is ${PQP_NEXT_IS_COMPUTED ? 'our calculation with' : 'official and matches'} LTA’s rule (average of the premiums of ${PQP_NEXT.basedOn.map((x) => monthYear(x, l)).join(', ')}). A 5-year renewal of a Cat A, B or D vehicle is allowed once only.`, `${monthYear(PQP_NEXT.appliesTo, l)}的 PQP ${PQP_NEXT_IS_COMPUTED ? '由本站按陆路交通管理局规则计算' : '为官方数字，与陆路交通管理局规则的计算一致'}（${PQP_NEXT.basedOn.map((x) => monthYear(x, l)).join('、')}的价格平均）。A、B、D类车辆只能续期5年一次。`),
       };
     },
   };
@@ -250,9 +250,9 @@ function pqp(l: Lang, arg?: Args): ToolSpec {
       return {
         label: T(l, `PQP ${catShort(c, l)} for renewals in ${monthYear(PQP_NEXT.appliesTo, l)}`, `${monthYear(PQP_NEXT.appliesTo, l)}续期的${catShort(c, l)} PQP`),
         value: m(PQP_NEXT[c], l),
-        sub: T(l, `${signed(PQP_NEXT[c] - PQP_OFFICIAL[c], l)} on ${monthYear(PQP_OFFICIAL_LAST, l)}`, `比${monthYear(PQP_OFFICIAL_LAST, l)} ${signed(PQP_NEXT[c] - PQP_OFFICIAL[c], l)}`),
+        sub: T(l, `${signed(PQP_NEXT[c] - PQP_PREV[c], l)} on ${monthYear(PQP_PREV_MONTH, l)}`, `比${monthYear(PQP_PREV_MONTH, l)} ${signed(PQP_NEXT[c] - PQP_PREV[c], l)}`),
         rows: [
-          [T(l, `PQP ${monthYear(PQP_OFFICIAL_LAST, l)} (published)`, `${monthYear(PQP_OFFICIAL_LAST, l)} PQP（已公布）`), m(PQP_OFFICIAL[c], l)],
+          [T(l, `PQP ${monthYear(PQP_PREV_MONTH, l)} (published)`, `${monthYear(PQP_PREV_MONTH, l)} PQP（已公布）`), m(PQP_PREV[c], l)],
           [T(l, '5-year renewal (50%, rounded up)', '续期5年（50%，向上取整）'), m(renewalCost(PQP_NEXT[c], 5), l)],
           [T(l, `Latest ${catShort(c, l)} premium`, `最新${catShort(c, l)}价格`), m(premium(LATEST, c), l)],
           [T(l, 'Premiums averaged', '计入平均的月份'), PQP_NEXT.basedOn.map((x) => monthYear(x, l)).join(T(l, ', ', '、'))],

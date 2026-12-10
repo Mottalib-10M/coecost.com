@@ -83,6 +83,9 @@ const lastComputed = computedKeys[computedKeys.length - 1];
 export const PQP_NEXT = { appliesTo: nextMonth(lastComputed), basedOn: Q.computed[lastComputed].basedOn, A: Q.computed[lastComputed].A, B: Q.computed[lastComputed].B, C: Q.computed[lastComputed].C, D: Q.computed[lastComputed].D };
 /** Le PQP « suivant » est-il encore un calcul (pas encore dans la série officielle) ? */
 export const PQP_NEXT_IS_COMPUTED = PQP_NEXT.appliesTo > PQP_OFFICIAL_LAST;
+/** PQP officiel du mois de renouvellement précédant PQP_NEXT : la bonne base de comparaison, que PQP_NEXT soit calculé ou officiel. */
+export const PQP_PREV_MONTH = PQP_NEXT_IS_COMPUTED ? PQP_OFFICIAL_LAST : nextMonth(officialMonths[officialMonths.length - 2]);
+export const PQP_PREV = (PQP_NEXT_IS_COMPUTED ? PQP_OFFICIAL : Q.official[officialMonths[officialMonths.length - 2]]) as Record<'A' | 'B' | 'C' | 'D', number>;
 /** Série PQP mensuelle (mois de renouvellement), du plus récent au plus ancien. */
 export function pqpSeries(n: number) {
   return officialMonths.slice(-n).reverse().map((m) => ({ month: nextMonth(m), ...(Q.official[m] as Record<'A' | 'B' | 'C' | 'D', number>) }));

@@ -1,6 +1,6 @@
 /** « pqp » / « prevailing quota premium » : la règle, notre calcul du mois suivant, la série officielle. */
 import { defineGuide } from '../../lib/page-types';
-import { LATEST, PQP_NEXT, PQP_NEXT_IS_COMPUTED, pqpSeries, premium, exName, money, day, FETCHED, signed, monthYear, EXERCISES } from '../../lib/data';
+import { LATEST, PQP_NEXT, PQP_NEXT_IS_COMPUTED, PQP_PREV, PQP_PREV_MONTH, pqpSeries, premium, exName, money, day, FETCHED, signed, monthYear, EXERCISES } from '../../lib/data';
 import { renewalCost } from '../../lib/engine/car-cost';
 
 const en = (x: number) => money(x, 'en'), zh = (x: number) => money(x, 'zh');
@@ -10,8 +10,6 @@ const rows = (l: 'en' | 'zh') => series.map((r) => [monthYear(r.month, l), ...K.
 const based = (l: 'en' | 'zh') => PQP_NEXT.basedOn.map((m) => monthYear(m, l)).join(l === 'en' ? ', ' : '、');
 const exIn = PQP_NEXT.basedOn.reduce((n, m) => n + EXERCISES.filter((e) => e.month === m).length, 0);
 const gapA = PQP_NEXT.A - premium(LATEST, 'A');
-// Officiel : la série contient déjà PQP_NEXT, on compare au mois précédent ; calcul : au dernier officiel.
-const ref = series[PQP_NEXT_IS_COMPUTED ? 0 : 1];
 const label = (l: 'en' | 'zh') => (PQP_NEXT_IS_COMPUTED ? (l === 'en' ? 'our calculation, pending the official figure' : '本站计算，官方数字尚未公布') : (l === 'en' ? 'official' : '官方'));
 
 export default defineGuide({
@@ -22,7 +20,7 @@ export default defineGuide({
     description: `PQP for COE renewals in ${monthYear(PQP_NEXT.appliesTo, 'en')}, Categories A to D, how LTA computes the three month average, the last 12 months and the cost of a 5 or 10 year renewal.`,
     h1: 'PQP: the prevailing quota premium',
     intro: `The price of renewing a COE, recalculated every month. Figures for ${monthYear(PQP_NEXT.appliesTo, 'en')} are ${label('en')}; data read on ${day(FETCHED, 'en')}.`,
-    resume: `For COE renewals in ${monthYear(PQP_NEXT.appliesTo, 'en')}, the prevailing quota premium works out at ${en(PQP_NEXT.A)} for Category A, ${en(PQP_NEXT.B)} for Category B, ${en(PQP_NEXT.C)} for Category C and ${en(PQP_NEXT.D)} for Category D. These are ${label('en')}: the moving average of the quota premiums of ${based('en')}, the ${exIn} exercises of the last three months, rounded up to the dollar, which is the rule LTA applies. Recomputed this way, the open data reproduces every official monthly PQP since 2002. The Category A figure is ${signed(PQP_NEXT.A - ref.A, 'en')} against the official PQP of the month before, ${monthYear(ref.month, 'en')}, which is what renewing a month early would save or cost. Renewing for ten years costs the full PQP, ${en(renewalCost(PQP_NEXT.A, 10))} in Category A; renewing for five years costs half, rounded up, ${en(renewalCost(PQP_NEXT.A, 5))}. Because it averages three months, the PQP trails the latest result by ${en(Math.abs(gapA))} in Category A.`,
+    resume: `For COE renewals in ${monthYear(PQP_NEXT.appliesTo, 'en')}, the prevailing quota premium works out at ${en(PQP_NEXT.A)} for Category A, ${en(PQP_NEXT.B)} for Category B, ${en(PQP_NEXT.C)} for Category C and ${en(PQP_NEXT.D)} for Category D. These are ${label('en')}: the moving average of the quota premiums of ${based('en')}, the ${exIn} exercises of the last three months, rounded up to the dollar, which is the rule LTA applies. Recomputed this way, the open data reproduces every official monthly PQP since 2002. The Category A figure is ${signed(PQP_NEXT.A - PQP_PREV.A, 'en')} against the official PQP of the month before, ${monthYear(PQP_PREV_MONTH, 'en')}, which is what renewing a month early would save or cost. Renewing for ten years costs the full PQP, ${en(renewalCost(PQP_NEXT.A, 10))} in Category A; renewing for five years costs half, rounded up, ${en(renewalCost(PQP_NEXT.A, 5))}. Because it averages three months, the PQP trails the latest result by ${en(Math.abs(gapA))} in Category A.`,
     faqs: [
       { q: 'How is the PQP calculated?', a: 'LTA takes the quota premiums of the bidding exercises held in the three months before the month of renewal, averages them and rounds the result up to the next dollar. With two exercises a month that is usually six results. Each category has its own PQP, and the same figure applies to every renewal in that category during the month.' },
       { q: 'Which PQP applies if my COE expires mid month?', a: 'Renew in the month the COE expires and you pay that month’s PQP, with no days lost. You may also renew a month early at the previous month’s PQP: the new period then starts on the first day of the following month and the days left on the old certificate are forfeited. Renewing after expiry costs the PQP of the expiry month plus a late fee.' },
@@ -53,7 +51,7 @@ ${h.mini('renew', { t: 'What renewing would cost you', p: ['cat', 'years'] })}
     description: `${monthYear(PQP_NEXT.appliesTo, 'zh')}拥车证续期的 PQP（A至D类）、陆路交通管理局如何计算三个月平均值、最近12个月的官方数字，以及续期五年或十年各要付多少钱。`,
     h1: `${monthYear(PQP_NEXT.appliesTo, 'zh')} PQP：预定市场价格`,
     intro: `拥车证续期的价格，每月重新计算。${monthYear(PQP_NEXT.appliesTo, 'zh')}的数字为${label('zh')}；数据读取于${day(FETCHED, 'zh')}。`,
-    resume: `${monthYear(PQP_NEXT.appliesTo, 'zh')}拥车证续期的预定市场价格为：A类 ${zh(PQP_NEXT.A)}，B类 ${zh(PQP_NEXT.B)}，C类 ${zh(PQP_NEXT.C)}，D类 ${zh(PQP_NEXT.D)}。这些数字是${label('zh')}：取${based('zh')}共 ${exIn} 轮竞标的配额价格，求移动平均，再向上取整到元，这正是陆路交通管理局采用的规则。用这个方法重算开放数据，自2002年以来每个月的官方 PQP 都分毫不差。A类数字比上个月（${monthYear(ref.month, 'zh')}）的官方 PQP 变动 ${signed(PQP_NEXT.A - ref.A, 'zh')}，提早一个月续期付的就是上个月的 PQP。续期十年支付 PQP 全额，A类为 ${zh(renewalCost(PQP_NEXT.A, 10))}；续期五年支付一半并向上取整，为 ${zh(renewalCost(PQP_NEXT.A, 5))}。由于是三个月的平均值，A类 PQP 与最新结果相差 ${zh(Math.abs(gapA))}，在价格上升时偏低，在价格下跌时偏高。`,
+    resume: `${monthYear(PQP_NEXT.appliesTo, 'zh')}拥车证续期的预定市场价格为：A类 ${zh(PQP_NEXT.A)}，B类 ${zh(PQP_NEXT.B)}，C类 ${zh(PQP_NEXT.C)}，D类 ${zh(PQP_NEXT.D)}。这些数字是${label('zh')}：取${based('zh')}共 ${exIn} 轮竞标的配额价格，求移动平均，再向上取整到元，这正是陆路交通管理局采用的规则。用这个方法重算开放数据，自2002年以来每个月的官方 PQP 都分毫不差。A类数字比上个月（${monthYear(PQP_PREV_MONTH, 'zh')}）的官方 PQP 变动 ${signed(PQP_NEXT.A - PQP_PREV.A, 'zh')}，提早一个月续期付的就是上个月的 PQP。续期十年支付 PQP 全额，A类为 ${zh(renewalCost(PQP_NEXT.A, 10))}；续期五年支付一半并向上取整，为 ${zh(renewalCost(PQP_NEXT.A, 5))}。由于是三个月的平均值，A类 PQP 与最新结果相差 ${zh(Math.abs(gapA))}，在价格上升时偏低，在价格下跌时偏高。`,
     faqs: [
       { q: 'PQP 是怎样计算的？', a: '陆路交通管理局取续期月份之前三个月内各轮竞标的配额价格，求平均值，再向上取整到元。每月两轮竞标，通常就是六个结果。每个类别有自己的 PQP，同一个月内该类别的所有续期都适用同一个数字，不论车辆的品牌、车龄或当初所付的拥车证价格。没有竞标的月份不计算在内。' },
       { q: '拥车证在月中到期，适用哪个月的 PQP？', a: '在拥车证到期的那个月续期，就付当月的 PQP，一天也不浪费。也可以提早一个月、按上个月的 PQP 续期：新期限从下个月第一天开始，旧拥车证剩下的几天就会作废。到期后才续期，要付到期月份的 PQP 再加逾期费，而且只能在到期后一个月内办理。具体以陆路交通管理局 OneMotoring 上的资料为准。' },
