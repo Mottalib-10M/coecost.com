@@ -1,13 +1,13 @@
 {
  "source": "https://data.gov.sg/datasets/d_69b3380ad7e51aff3a7dcc84eba52b8a/view",
  "licence": "https://data.gov.sg/open-data-licence",
- "attribution": "Contains information from COE Bidding Results / Prices (Land Transport Authority) accessed on 2026-11-19 from data.gov.sg which is made available under the terms of the Singapore Open Data Licence version 1.0 https://data.gov.sg/open-data-licence",
- "fetched": "2026-11-19",
+ "attribution": "Contains information from COE Bidding Results / Prices (Land Transport Authority) accessed on 2026-12-10 from data.gov.sg which is made available under the terms of the Singapore Open Data Licence version 1.0 https://data.gov.sg/open-data-licence",
+ "fetched": "2026-12-10",
  "latest": {
-  "month": "2026-11",
-  "round": 2
+  "month": "2026-12",
+  "round": 1
  },
- "count": 400,
+ "count": 401,
  "exercises": [
   {
    "month": "2010-01",
@@ -14406,6 +14406,42 @@
      "success": 225,
      "bids": 466,
      "premium": 136000
+    }
+   }
+  },
+  {
+   "month": "2026-12",
+   "round": 1,
+   "cats": {
+    "A": {
+     "quota": 1189,
+     "success": 1179,
+     "bids": 1482,
+     "premium": 128790
+    },
+    "B": {
+     "quota": 951,
+     "success": 950,
+     "bids": 1139,
+     "premium": 128989
+    },
+    "C": {
+     "quota": 317,
+     "success": 314,
+     "bids": 486,
+     "premium": 93001
+    },
+    "D": {
+     "quota": 510,
+     "success": 510,
+     "bids": 565,
+     "premium": 10501
+    },
+    "E": {
+     "quota": 269,
+     "success": 265,
+     "bids": 531,
+     "premium": 128889
     }
    }
   }

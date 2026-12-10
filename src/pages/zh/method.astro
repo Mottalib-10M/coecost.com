@@ -40,7 +40,7 @@ const ves = (['A', 'B', 'C1', 'C2', 'C3'] as const).map((b) => [b, m(P.ves[2026]
     <h2>汽车贷款</h2>
     <p><Fragment set:html={s('mas-loans', '新加坡金融管理局')} />规定，OMV 不超过 {m(P.loans.lowOmv)} 时，汽车贷款最多为购车价（含税和拥车证）的 {p(P.loans.ltvLow)}，超过时为 {p(P.loans.ltvHigh)}，期限最长 {P.loans.maxYears} 年。银行报的是平息利率，计算器会把它换算成实际年利率。</p>
     <h2>许可与署名</h2>
-    <p>本站包含2026年10月24日取自 data.gov.sg 的“COE Bidding Results / Prices”（陆路交通管理局）和“Motor Vehicle Quota, Quota Premium And Prevailing Quota Premium, Monthly”（新加坡统计局，数据来源：陆路交通管理局）数据，依据<Fragment set:html={s('sodl', '新加坡开放数据许可证 1.0 版')} />使用。本站与陆路交通管理局无关，未获其认可。陆路交通管理局、新加坡金融管理局和国内税务局的网页只注明机构、标题、网址与读取日期，不设链接，其文字、表格和逐款车型的成本清单均未转载。</p>
+    <p>本站包含{day(FETCHED, lang)}取自 data.gov.sg 的“COE Bidding Results / Prices”（陆路交通管理局）和“Motor Vehicle Quota, Quota Premium And Prevailing Quota Premium, Monthly”（新加坡统计局，数据来源：陆路交通管理局）数据，依据<Fragment set:html={s('sodl', '新加坡开放数据许可证 1.0 版')} />使用。本站与陆路交通管理局无关，未获其认可。陆路交通管理局、新加坡金融管理局和国内税务局的网页只注明机构、标题、网址与读取日期，不设链接，其文字、表格和逐款车型的成本清单均未转载。</p>
     <h2>局限</h2>
     <p>不预测下一轮价格。不提供逐款车型的 OMV。不含保险和油价。非高峰时段用车、德士、公司用车和货车各有规则，计算器未涵盖。2027年财政预算案或陆路交通管理局拥车证类别咨询带来的变化，将在公布当天更新。</p>
   </article>

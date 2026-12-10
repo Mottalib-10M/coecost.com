@@ -8,7 +8,8 @@ export const CURRENCY = 'SGD';
 export const YEAR = 2026;
 /** Année de création du site — signal d'ancienneté (RECETTE §8.0). */
 export const SITE_FOUNDED = '2026';
-export const LAST_UPDATED = '2026-10-24';
+/** Date du dernier commit du contenu, écrite par scripts/date-maj.mjs (MASTERFACTORY IV.8.2). */
+export { date as LAST_UPDATED } from './date-maj.json';
 export const AUTHOR_NAME = 'Radif Partners';
 export const AUTHOR_ROLE: Record<string, string> = {"en": "Independent publisher of car cost calculators for Singapore · COE, ARF, PARF, road tax", "zh": "新加坡购车与拥车成本计算器的独立发布方 · 拥车证、附加注册费、PARF 回扣、路税"};
 export const AUTHOR_DESC: Record<string, string> = {"en": "Radif Partners rebuilds the full price of a car in Singapore from the rules the Land Transport Authority publishes: tiered ARF on the OMV, VES and EEAI adjustments, the COE premium of each bidding exercise, road tax by engine capacity or motor power, and the PARF and COE rebates you get back when the car is deregistered. COE results are read from data.gov.sg after every exercise. The site sells no car, loan or insurance, links to no dealer and asks for no e-mail or phone number.", "zh": "Radif Partners 依据陆路交通管理局公布的规则，计算一辆车在新加坡的完整成本：按公开市场价值分级征收的附加注册费、车辆排放计划与电动车早期采用奖励、每轮竞标的拥车证价格、按排量或电机功率计算的路税，以及注销时可取回的 PARF 与拥车证回扣。拥车证结果在每轮竞标后从 data.gov.sg 读取。本站不卖车、不卖贷款或保险，不链接任何车行，也不索取电邮或电话。"};
