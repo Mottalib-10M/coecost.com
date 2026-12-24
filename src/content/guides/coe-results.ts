@@ -1,14 +1,14 @@
 /** « coe results » (10 k – 100 k) : résultats du dernier exercice et de chacun des 48 précédents. */
 import { defineGuide } from '../../lib/page-types';
-import { LATEST, PREVIOUS, CATS, premium, change, stats, lastN, bidRatio, exName, money, day, FETCHED, NEXT_EX, catName, catShort, monthYear, signed, num, EXERCISES, FIRST } from '../../lib/data';
+import { LATEST, PREVIOUS, CATS, premium, change, stats, lastN, bidRatio, exName, money, day, FETCHED, NEXT_EX, SCHED_TO_COME, catName, catShort, monthYear, signed, num, EXERCISES, FIRST } from '../../lib/data';
 
 const en = (x: number) => money(x, 'en'), zh = (x: number) => money(x, 'zh');
 const A = premium(LATEST, 'A'), B = premium(LATEST, 'B'), E = premium(LATEST, 'E');
 const ups = CATS.filter((c) => change(c) > 0), downs = CATS.filter((c) => change(c) < 0);
 const s12 = stats('A', 12);
 const hiRatio = CATS.reduce((a, c) => (bidRatio(LATEST, c) > bidRatio(LATEST, a) ? c : a), 'A' as (typeof CATS)[number]);
-const nextEn = NEXT_EX ? `The next exercise runs from ${day(NEXT_EX.start, 'en')} to ${day(NEXT_EX.end, 'en')}.` : '';
-const nextZh = NEXT_EX ? `下一轮竞标于${day(NEXT_EX.start, 'zh')}至${day(NEXT_EX.end, 'zh')}举行。` : '';
+const nextEn = NEXT_EX ? `The next exercise runs from ${day(NEXT_EX.start, 'en')} to ${day(NEXT_EX.end, 'en')}.` : `LTA has not yet published its ${SCHED_TO_COME} bidding schedule, so the date of the next exercise is not known.`;
+const nextZh = NEXT_EX ? `下一轮竞标于${day(NEXT_EX.start, 'zh')}至${day(NEXT_EX.end, 'zh')}举行。` : `陆路交通管理局尚未公布${SCHED_TO_COME}年的竞标时间表，下一轮竞标的日期待定。`;
 const listEn = (cs: string[]) => cs.map((c) => `Category ${c}`).join(', ');
 const listZh = (cs: string[]) => cs.map((c) => `${c}类`).join('、');
 const rowsEn = lastN(6).map((e) => [exName(e, 'en', true), ...CATS.map((c) => money(premium(e, c), 'en'))]);

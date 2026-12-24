@@ -4,7 +4,7 @@
  */
 import type { FAQ, Helpers } from '../lib/page-types';
 import { CAR_A, CAR_B, LATEST, PREVIOUS, premium, change, stats, record, yearly, PQP_NEXT } from './_facts';
-import { exName, money, pct, signed, day, monthYear, FETCHED, NEXT_EX, catShort, EXERCISES, FIRST } from '../lib/data';
+import { exName, money, pct, signed, day, monthYear, FETCHED, NEXT_EX, SCHED_TO_COME, catShort, EXERCISES, FIRST } from '../lib/data';
 import { P } from '../lib/engine/car-cost';
 import PARAMS from '../data/params-2026.json';
 
@@ -18,7 +18,7 @@ const y2019 = ys.find((y) => y.year === 2019)!, yNow = ys[ys.length - 1];
 const en = (x: number, d = 0) => money(x, 'en', d), zh = (x: number, d = 0) => money(x, 'zh', d);
 const pen = (x: number) => pct(x, 'en', 0), pzh = (x: number) => pct(x, 'zh', 0);
 const nextEn = NEXT_EX ? `The next exercise opens on ${day(NEXT_EX.start, 'en')} at 12 noon and closes on ${day(NEXT_EX.end, 'en')} at 4 pm.` : 'LTA has not yet published the next exercise dates.';
-const nextZh = NEXT_EX ? `下一轮于${day(NEXT_EX.start, 'zh')}中午12时开始，${day(NEXT_EX.end, 'zh')}下午4时结束。` : '陆路交通管理局尚未公布下一轮日期。';
+const nextZh = NEXT_EX ? `下一轮于${day(NEXT_EX.start, 'zh')}中午12时开始，${day(NEXT_EX.end, 'zh')}下午4时结束。` : `陆路交通管理局尚未公布${SCHED_TO_COME}年的竞标时间表，下一轮日期待定。`;
 const pending = PARAMS.pending;
 const T0 = P.arf.from2023[0], TL = P.arf.from2023[P.arf.from2023.length - 1], TP = P.arf.from2023[P.arf.from2023.length - 2];
 const EEAI_RATE = PARAMS.eeai.rate, EEAI_CAP = PARAMS.eeai.caps['2026'], AGE_MAX = P.roadTax.ageSurcharge[0][1];

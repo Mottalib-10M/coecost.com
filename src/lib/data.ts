@@ -97,6 +97,8 @@ export interface NextEx { month: string; round: number; start: string; end: stri
 export const SCHEDULE: NextEx[] = (PARAMS.coe.schedule2026 as Array<[string, number, string, string]>).map(([month, round, start, end]) => ({ month, round, start, end }));
 /** Prochain exercice après la date de lecture des données. */
 export const NEXT_EX: NextEx | undefined = SCHEDULE.find((s) => s.end > FETCHED);
+/** Year of the schedule LTA has still to publish once NEXT_EX is empty (the year after the last one in params). */
+export const SCHED_TO_COME = Number(SCHEDULE[SCHEDULE.length - 1].end.slice(0, 4)) + 1;
 
 /* ---------------------------------------------------------------- formats */
 export const money = (x: number, l: Lang, d = 0) => formatMoney(x, d, l);

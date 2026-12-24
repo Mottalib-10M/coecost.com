@@ -40,7 +40,7 @@ describe('fichiers de contenu', () => {
         const [lo, hi] = x.lang === 'zh' ? [24, 40] : [50, 60];
         expect(x.title.length, x.title).toBeGreaterThanOrEqual(lo);
         expect(x.title.length, x.title).toBeLessThanOrEqual(hi);
-        expect(x.title).toMatch(/2026/);
+        expect(x.title).toMatch(/202[67]/); // les pages PQP et renouvellement portent le mois du PQP, « January 2027 » dès la clôture de décembre
         expect(x.title).not.toMatch(/^(How|What|When|Why|Is|Are|Do|Does|Can|Should|Calculator|Simulator|Singapore|如何|什么|为什么|新加坡)/);
         expect(titles.get(x.title)).toBe(1);
       });
@@ -48,7 +48,7 @@ describe('fichiers de contenu', () => {
         const [lo, hi] = x.lang === 'zh' ? [70, 120] : [150, 160];
         expect(x.description.length, x.description).toBeGreaterThanOrEqual(lo);
         expect(x.description.length, x.description).toBeLessThanOrEqual(hi);
-        expect(x.description).toMatch(/2026/);
+        expect(x.description).toMatch(/202[67]/);
         expect(descs.get(x.description)).toBe(1);
       });
       it('résumé : un paragraphe de 120 mots ou plus', () => {

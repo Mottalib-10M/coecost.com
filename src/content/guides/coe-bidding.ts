@@ -1,6 +1,6 @@
 /** « coe bidding » (10 k – 100 k) : comment se forme la prime, prix de réserve, dépôt, TCOE, calendrier. */
 import { defineGuide } from '../../lib/page-types';
-import { LATEST, premium, stats, shareAtOrBelow, exName, money, day, FETCHED, NEXT_EX, SCHEDULE, monthYear, num } from '../../lib/data';
+import { LATEST, premium, stats, shareAtOrBelow, exName, money, day, FETCHED, NEXT_EX, SCHED_TO_COME, SCHEDULE, monthYear, num } from '../../lib/data';
 import { P } from '../../lib/engine/car-cost';
 import PARAMS from '../../data/params-2026.json';
 
@@ -12,8 +12,8 @@ const probe = Math.round(s24.median / 1000) * 1000;
 const hit = shareAtOrBelow('A', probe, 24);
 const schedEn = SCHEDULE.map((s) => [`${s.round === 1 ? '1st' : '2nd'} exercise of ${monthYear(s.month, 'en')}`, day(s.start, 'en'), day(s.end, 'en')]);
 const schedZh = SCHEDULE.map((s) => [`${monthYear(s.month, 'zh')}第${s.round === 1 ? '一' : '二'}轮`, day(s.start, 'zh'), day(s.end, 'zh')]);
-const nextEn = NEXT_EX ? `The next exercise opens on ${day(NEXT_EX.start, 'en')} at 12 noon and closes on ${day(NEXT_EX.end, 'en')} at 4 pm.` : '';
-const nextZh = NEXT_EX ? `下一轮于${day(NEXT_EX.start, 'zh')}中午12时开始，${day(NEXT_EX.end, 'zh')}下午4时截止。` : '';
+const nextEn = NEXT_EX ? `The next exercise opens on ${day(NEXT_EX.start, 'en')} at 12 noon and closes on ${day(NEXT_EX.end, 'en')} at 4 pm.` : `LTA has not yet published its ${SCHED_TO_COME} bidding schedule; exercises usually open on the first and third Monday of the month.`;
+const nextZh = NEXT_EX ? `下一轮于${day(NEXT_EX.start, 'zh')}中午12时开始，${day(NEXT_EX.end, 'zh')}下午4时截止。` : `陆路交通管理局尚未公布${SCHED_TO_COME}年的竞标时间表；竞标通常在每月第一个和第三个星期一开始。`;
 
 export default defineGuide({
   id: 'coe-bidding', group: 'coe', order: 2, tool: 'bid', related: ['coe-results', 'coe-cat-a', 'motorcycle-coe', 'home'], sources: ['lta-coe', 'lta-schedule', 'dgs-coe'],
