@@ -1,6 +1,6 @@
 [
   {"page": "/en/pqp/", "chiffre": "PQP de janvier 2027 (A à D), officiel", "source": "data.gov.sg d_22094bf608253d36c0c63b52d852dd6e (SingStat, source LTA)", "relireLe": "2026-12-31"},
-  {"page": "/en/coe-bidding/", "chiffre": "Calendrier des exercices COE 2027", "source": "LTA OneMotoring, page Certificate of Entitlement", "relireLe": "2026-12-20"},
+  {"page": "/en/coe-bidding/", "chiffre": "Calendrier des exercices COE 2027 (relu le 2026-12-24 : la page LTA ne lie que le calendrier 2026, COE_Bidding_Schedule_for_Year_2027.pdf répond 404 ; à sa parution, ajouter le tableau 2027 et les dates dans params)", "source": "LTA OneMotoring, page Certificate of Entitlement, https://onemotoring.lta.gov.sg/content/onemotoring/home/buying/upfront-vehicle-costs/certificate-of-entitlement--coe-.html", "relireLe": "2026-12-31"},
   {"page": "/en/coe-bidding/", "chiffre": "Quotas COE février à avril 2027", "source": "LTA, communiqué sur les quotas", "relireLe": "2027-01-25"},
   {"page": "/en/", "chiffre": "Budget 2027 : ARF, VES, road tax, PARF", "source": "Ministry of Finance, Budget 2027", "relireLe": "2027-02-20"}
 ]
