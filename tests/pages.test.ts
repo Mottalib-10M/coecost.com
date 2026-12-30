@@ -13,6 +13,7 @@ import { TOOL_KINDS } from '../src/lib/tool-specs';
 import type { FAQ } from '../src/lib/page-types';
 import { HOME } from '../src/content/home';
 import { PLANNED_IDS } from '../src/lib/planned';
+import { SCHEDULE } from '../src/lib/data';
 
 const BANNED_ALL = [/—/, /–/, /sgcarmart|motorist\.sg|carousell|oneshift|carro\.sg|singsaver|moneysmart/i, /\bLTA-approved\b|official LTA (site|calculator)|陆路交通管理局官方网站|官方计算器/i, /COE (will|is going to) (rise|fall|drop|reach)|forecast(ed)? premium|拥车证价格(将|会)(上涨|下跌)/i];
 const BANNED_EN = [/it'?s important to note/i, /dive into/i, /\bdelve/i, /whether you'?re/i, /navigate the/i, /\bMoreover\b/, /\bAdditionally\b/, /\bFurthermore\b/, /game.?changer/i, /\bunlock/i, /in today'?s world/i, /\bguaranteed\b(?![ -]income)/i, /\$ ?\d+(?:,\d{3})* ?\$/];
@@ -92,3 +93,10 @@ describe('fichiers de contenu', () => {
 
 mkdirSync('.cache-raw', { recursive: true });
 writeFileSync('.cache-raw/page-texts.json', JSON.stringify(Object.fromEntries(items.map((it) => [`${it.id}/${it.lang}`, { kind: it.lang, text: [it.intro, it.resume, text(it.body), ...it.faqs.flatMap((f) => [f.q, f.a])].join(' ') }]))));
+
+// Calendrier COE 2027 (LTA, annexe A, version révisée) : 24 exercices, dans l'ordre, départ un lundi sauf les deux reports officiels.
+describe('calendrier COE 2027', () => {
+  const y = SCHEDULE.filter((s) => s.start.startsWith('2027'));
+  it('24 exercices dans l’ordre', () => { expect(y).toHaveLength(24); expect(y.map((s) => s.start)).toEqual(y.map((s) => s.start).sort()); });
+  it('départs hors lundi', () => expect(y.filter((s) => new Date(s.start + 'T00:00:00Z').getUTCDay() !== 1).map((s) => s.start)).toEqual(['2027-02-09', '2027-05-18']));
+});

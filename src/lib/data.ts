@@ -94,7 +94,7 @@ export const PQP_ATTRIBUTION = Q.attribution;
 
 /* ---------------------------------------------------------------- calendrier */
 export interface NextEx { month: string; round: number; start: string; end: string }
-export const SCHEDULE: NextEx[] = (PARAMS.coe.schedule2026 as Array<[string, number, string, string]>).map(([month, round, start, end]) => ({ month, round, start, end }));
+export const SCHEDULE: NextEx[] = ([...PARAMS.coe.schedule2026, ...PARAMS.coe.schedule2027] as Array<[string, number, string, string]>).map(([month, round, start, end]) => ({ month, round, start, end }));
 /** Prochain exercice après la date de lecture des données. */
 export const NEXT_EX: NextEx | undefined = SCHEDULE.find((s) => s.end > FETCHED);
 /** Year of the schedule LTA has still to publish once NEXT_EX is empty (the year after the last one in params). */

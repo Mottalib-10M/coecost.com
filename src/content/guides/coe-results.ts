@@ -15,7 +15,7 @@ const rowsEn = lastN(6).map((e) => [exName(e, 'en', true), ...CATS.map((c) => mo
 const rowsZh = lastN(6).map((e) => [exName(e, 'zh', true), ...CATS.map((c) => money(premium(e, c), 'zh'))]);
 
 export default defineGuide({
-  id: 'coe-results', group: 'coe', order: 1, tool: 'results', related: ['coe-bidding', 'coe-cat-a', 'coe-cat-b', 'pqp'], sources: ['dgs-coe', 'lta-coe', 'lta-schedule', 'sodl'],
+  id: 'coe-results', group: 'coe', order: 1, tool: 'results', related: ['coe-bidding', 'coe-cat-a', 'coe-cat-b', 'pqp'], sources: ['dgs-coe', 'lta-coe', 'lta-schedule-2027', 'sodl'],
   en: {
     slug: 'coe-results', nav: 'COE results', card: 'Premium, quota and bids of every exercise',
     title: `COE Results ${monthYear(LATEST.month, 'en')}: Premiums of All Five Categories`,
@@ -44,7 +44,7 @@ ${h.mini('bid', { t: 'Would your reserve price have cleared?', p: ['cat', 'reser
 <p>A result is the price of one certificate in one exercise. It says nothing certain about the next exercise, and this site does not forecast one. It is not the price of a car either: the COE comes on top of the open market value, excise duty, GST, the additional registration fee and the registration fee. The ${h.a('home', 'car cost calculator')} adds them all. And for owners renewing an old certificate, the relevant figure is the prevailing quota premium, a three month average described on the ${h.a('pqp', 'PQP page')}.</p>
 <p>Results also do not show who won. Bids are anonymous, and a large share are placed by dealers for cars they have already sold. The bids received figure counts bids, not people: an individual may place only one bid per exercise, while a company or motor trader may place several.</p>
 <h2>The data behind this page</h2>
-<p>All figures come from LTA’s COE bidding results data set on ${h.src('dgs-coe', 'data.gov.sg')}, which covers every exercise since ${monthYear(FIRST.month, 'en')}. The site reads it after each exercise and checks it against the prevailing quota premium series, which LTA computes from the same results. When a number here differs from what you see on OneMotoring, OneMotoring is right; please tell us through the contact page. The bidding calendar for the rest of the year is on LTA’s ${h.src('lta-schedule', 'schedule of exercises')}.</p>`,
+<p>All figures come from LTA’s COE bidding results data set on ${h.src('dgs-coe', 'data.gov.sg')}, which covers every exercise since ${monthYear(FIRST.month, 'en')}. The site reads it after each exercise and checks it against the prevailing quota premium series, which LTA computes from the same results. When a number here differs from what you see on OneMotoring, OneMotoring is right; please tell us through the contact page. The bidding calendar for 2027 is on LTA’s ${h.src('lta-schedule-2027', 'schedule of exercises')}.</p>`,
   },
   zh: {
     slug: 'coe-results', nav: '拥车证结果', card: '每一轮的价格、配额与投标数',
@@ -74,6 +74,6 @@ ${h.mini('bid', { t: '您的保留价过去能否中标？', p: ['cat', 'reserve
 <p>一个结果只是某一轮一张拥车证的价格，不能确定下一轮会怎样，本站也不作预测。它也不是车价：拥车证之外，还有公开市场价值、消费税、商品及服务税、附加注册费和注册费。${h.a('home', '买车成本计算器')}会把它们全部加起来。至于为旧车续期的车主，需要看的是预定市场价格，即三个月的平均值，详见 ${h.a('pqp', 'PQP 页面')}。</p>
 <p>结果也不会显示谁中标。投标是匿名的，很大一部分由车行为已售出的车辆提交。投标数统计的是投标份数，不是人数：个人每一轮只能投一次标，公司和车行则可以投多份，竞标截止前只能调高保留价，不能撤回。</p>
 <h2>本页的数据</h2>
-<p>所有数字来自陆路交通管理局在 ${h.src('dgs-coe', 'data.gov.sg')} 发布的拥车证竞标结果数据集，涵盖自${monthYear(FIRST.month, 'zh')}以来的每一轮。本站在每轮竞标后读取数据，并与陆路交通管理局用同一批结果计算的预定市场价格序列核对。如本站数字与 OneMotoring 不同，以 OneMotoring 为准，并请通过联系页面告诉我们。今年余下的竞标日期见陆路交通管理局的${h.src('lta-schedule', '竞标时间表')}。</p>`,
+<p>所有数字来自陆路交通管理局在 ${h.src('dgs-coe', 'data.gov.sg')} 发布的拥车证竞标结果数据集，涵盖自${monthYear(FIRST.month, 'zh')}以来的每一轮。本站在每轮竞标后读取数据，并与陆路交通管理局用同一批结果计算的预定市场价格序列核对。如本站数字与 OneMotoring 不同，以 OneMotoring 为准，并请通过联系页面告诉我们。2027年的竞标日期见陆路交通管理局的${h.src('lta-schedule-2027', '竞标时间表')}。</p>`,
   },
 });

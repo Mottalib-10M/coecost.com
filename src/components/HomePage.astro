@@ -74,5 +74,5 @@ const years = yearly('A').map((a, i) => { const b = yearly('B')[i]; return [Stri
     <h2 class="text-2xl font-bold text-navy-900">{x.foldTitle}</h2>
     {x.sections(h).map((s) => <details class="fold"><summary><h3 class="fold-h">{s.title}</h3></summary><div class="pb-4"><Body html={s.html} path={path} lang={lang} /></div></details>)}
   </section>
-  {NEXT_EX && <p class="mt-8 text-sm text-navy-600">{zh ? `下一轮竞标：${day(NEXT_EX.start, lang)}中午12时开始，${day(NEXT_EX.end, lang)}下午4时结束（陆路交通管理局2026年时间表）。` : `Next exercise: opens ${day(NEXT_EX.start, lang)} at 12 noon, closes ${day(NEXT_EX.end, lang)} at 4 pm (LTA schedule for 2026).`}</p>}
+  {NEXT_EX && <p class="mt-8 text-sm text-navy-600">{zh ? `下一轮竞标：${day(NEXT_EX.start, lang)}中午12时开始，${day(NEXT_EX.end, lang)}下午4时结束（陆路交通管理局${NEXT_EX.end.slice(0, 4)}年时间表）。` : `Next exercise: opens ${day(NEXT_EX.start, lang)} at 12 noon, closes ${day(NEXT_EX.end, lang)} at 4 pm (LTA schedule for ${NEXT_EX.end.slice(0, 4)}).`}</p>}
 </PageLayout>
