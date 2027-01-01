@@ -43,6 +43,9 @@ h1, h2, h3, h4 { overflow-wrap: break-word; }
   .tableau-defile.fin { box-shadow: none; }
   [data-indice-defilement]::before { content:"Swipe to see more →"; display:block; position:sticky; inset-inline-start:0; width:max-content; margin-bottom:.15rem; font-size:.8rem; line-height:1.25; color:#475569; }
   :lang(zh) [data-indice-defilement]::before { content:"左右滑动查看更多 →"; }
+  /* l'indice s'ajoute à la marge du haut */
+  .prose [data-indice-defilement] { margin-top: 1.25em; }
+  .prose .overflow-x-auto:has(+ [data-indice-defilement]) { margin-bottom: 1.25em; }
 }
 
 /* Aide d'un champ (RECETTE §10.3) : dans une rangée à deux champs, si le voisin de droite n'a pas
