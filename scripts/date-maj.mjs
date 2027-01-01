@@ -7,7 +7,7 @@
  * classe une date qui ne suit pas le contenu parmi les « fausses dates ». La date vient désormais de git.
  *
  * Lancé avant chaque build (« prebuild »). Dépôt complet : date du dernier commit qui touche src/, data/ ou
- * public/data/, ce fichier exclu. Clone superficiel (CI, fetch-depth 1) ou pas de git : on garde la date déjà
+ * public/data/, ce fichier et src/styles exclus (un commit de style n'est pas une relecture). Clone superficiel (CI, fetch-depth 1) ou pas de git : on garde la date déjà
  * enregistrée, faute de mieux ; elle a été écrite au dernier build local.
  * Usage : node scripts/date-maj.mjs [--test]
  */
@@ -21,7 +21,7 @@ export function dateGit() {
   if (sh('git rev-parse --is-shallow-repository') !== 'false') return '';
   const chemins = ['src', 'data', 'public/data'].filter(existsSync);
   if (!chemins.length) return '';
-  return sh(`git log -1 --format=%cs -- ${chemins.join(' ')} ':!${FICHIER}'`);
+  return sh(`git log -1 --format=%cs -- ${chemins.join(' ')} ':!${FICHIER}' ':!src/styles'`);
 }
 
 if (process.argv.includes('--test')) {
